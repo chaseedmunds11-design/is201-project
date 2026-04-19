@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Trivia Challenge</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f8f2;
+            color: #1f1f1f;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #2f5d50;
+        }
+
+        button {
+            background-color: #2f5d50;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #23473d;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #score {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2f5d50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Golf Trivia Challenge</h1>
+
+        <p id="question"></p>
+
+        <button onclick="checkAnswer(this.innerText)">Option 1</button>
+        <button onclick="checkAnswer(this.innerText)">Option 2</button>
+        <button onclick="checkAnswer(this.innerText)">Option 3</button>
+
+        <p id="result"></p>
+        <p id="score">Score: 0</p>
+
+        <a href="fromScratch.html">Back to From Scratch Page</a>
+    </div>
+
+    <script>
+        let score = 0;
+        let currentQuestion = 0;
+
+        const questions = [
+            {
+                question: "Which course is known for its famous oceanfront holes?",
+                options: ["Pebble Beach", "Augusta National", "Pine Valley"],
+                answer: "Pebble Beach"
+            },
+            {
+                question: "Which major is played at Augusta National?",
+                options: ["U.S. Open", "The Masters", "The Open Championship"],
+                answer: "The Masters"
+            },
+            {
+                question: "How many holes are played in a standard round of golf?",
+                options: ["9", "18", "27"],
+                answer: "18"
+            },
+            {
+                question: "What is the term for one stroke under par?",
+                options: ["Bogey", "Birdie", "Eagle"],
+                answer: "Birdie"
+            }
+        ];
+
+        function loadQuestion() {
+            document.getElementById("question").innerText = questions[currentQuestion].question;
+
+            const buttons = document.querySelectorAll("button");
+            buttons[0].innerText = questions[currentQuestion].options[0];
+            buttons[1].innerText = questions[currentQuestion].options[1];
+            buttons[2].innerText = questions[currentQuestion].options[2];
+
+            document.getElementById("result").innerText = "";
+        }
+
+        function checkAnswer(choice) {
+            if (choice === questions[currentQuestion].answer) {
+                score++;
+                document.getElementById("result").innerText = "Correct!";
+            } else {
+                document.getElementById("result").innerText = "Wrong!";
+            }
+
+            document.getElementById("score").innerText = "Score: " + score;
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                setTimeout(loadQuestion, 1000);
+            } else {
+                setTimeout(function() {
+                    document.getElementById("question").innerText = 
+                        "Game Over! Final Score: " + score + " out of " + questions.length;
+
+                    document.getElementById("result").innerText = "";
+
+                    const buttons = document.querySelectorAll("button");
+                    buttons.forEach(button => button.style.display = "none");
+                }, 1000);
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
